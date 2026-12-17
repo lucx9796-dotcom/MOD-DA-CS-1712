@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "imdd",
+  "version": "${version}",
+  "name": "ECLIPSE",
+  "description": "Relíquias, Dia do Expurgo e mais.",
+  "authors": ["LucxMC"],
+  "environment": "*",
+  "entrypoints": { "main": ["br.com.irmandade.imdd.Imdd"], "client": ["br.com.irmandade.imdd.client.ImddClient"] },
+  "mixins": ["imdd.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

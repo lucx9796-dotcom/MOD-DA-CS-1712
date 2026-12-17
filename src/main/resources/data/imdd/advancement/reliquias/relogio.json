@@ -1,0 +1,34 @@
+{
+  "parent": "imdd:reliquias/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "text": "Relógio Lendário",
+      "color": "#ffff00"
+    },
+    "description": {
+      "text": "As aparências enganam.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obteve": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": "{cs4_relic:\"relogio\"}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

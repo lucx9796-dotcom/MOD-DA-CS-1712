@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "br.com.irmandade.imdd.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["ItemEntityMixin", "LivingEntityEquipMixin", "IngredientMixin", "ServerCommandSourceMixin", "EntitySelectorMixin", "PlayerProfileAccessor", "BlockItemMixin", "SlotMixin", "ArmorSlotMixin", "TotemAccessor", "TotemTwinMixin", "AxolotlCorMixin"],
+  "client": ["client.LivingEntityRendererMixin", "client.GameRendererMixin", "client.SkyRenderingMixin", "client.ClientCommandSourceMixin", "client.ClientPlayNetworkHandlerMixin", "client.HardcoreHeartsMixin", "client.GuiHeartsMixin", "client.PlayerInfoMixin", "client.PlayerNameMixin", "client.DragonHeadMixin", "client.AxolotlCorStateMixin", "client.AxolotlCorRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

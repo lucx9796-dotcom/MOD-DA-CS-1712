@@ -1,0 +1,58 @@
+{
+    "providers": [
+        {
+            "type": "bitmap",
+            "file": "imdd:logo/logo.png",
+            "ascent": 82,
+            "height": 132,
+            "chars": [
+                "\u30dd"
+            ]
+        },
+        {
+            "type": "bitmap",
+            "file": "imdd:logo/eclipse_red.png",
+            "ascent": 30,
+            "height": 30,
+            "chars": [
+                "\ue901"
+            ]
+        },
+        {
+            "type": "bitmap",
+            "file": "imdd:logo/eclipse_purple.png",
+            "ascent": 30,
+            "height": 30,
+            "chars": [
+                "\ue902"
+            ]
+        },
+        {
+            "type": "bitmap",
+            "file": "imdd:logo/creative_squad.png",
+            "ascent": 35,
+            "height": 40,
+            "chars": [
+                "\ue903"
+            ]
+        },
+        {
+            "type": "bitmap",
+            "file": "imdd:logo/cosmo.png",
+            "ascent": 32,
+            "height": 36,
+            "chars": [
+                "\ue904"
+            ]
+        },
+        {
+            "type": "bitmap",
+            "file": "imdd:logo/guardians.png",
+            "ascent": 32,
+            "height": 36,
+            "chars": [
+                "\ue905"
+            ]
+        }
+    ]
+}
