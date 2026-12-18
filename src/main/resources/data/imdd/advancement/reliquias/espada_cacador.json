@@ -5,17 +5,17 @@
       "id": "minecraft:golden_sword"
     },
     "title": {
-      "text": "Espada do Caçador",
-      "color": "#ffff00"
+      "text": "Todo predador tem sua presa.",
+      "color": "light_purple"
     },
     "description": {
-      "text": "Todo predador tem sua presa.",
-      "color": "gray"
+      "text": "Conquista secreta: relíquia lendária encontrada.",
+      "color": "dark_purple"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
     "obteve": {

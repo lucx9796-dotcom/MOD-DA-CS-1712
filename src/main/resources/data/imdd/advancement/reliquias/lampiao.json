@@ -5,17 +5,17 @@
       "id": "minecraft:soul_lantern"
     },
     "title": {
-      "text": "Lampião Lendário",
-      "color": "#ffff00"
+      "text": "O que os olhos não veem, o coração não sente.",
+      "color": "light_purple"
     },
     "description": {
-      "text": "O que os olhos não veem, o coração não sente.",
-      "color": "gray"
+      "text": "Conquista secreta: relíquia lendária encontrada.",
+      "color": "dark_purple"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
     "obteve": {

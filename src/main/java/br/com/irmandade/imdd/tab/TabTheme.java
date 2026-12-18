@@ -2,6 +2,8 @@ package br.com.irmandade.imdd.tab;
 
 import br.com.irmandade.imdd.dynamic.DynamicState;
 
+import java.util.List;
+
 /** Cor, logo, cupom e site do tab conforme a dinâmica ativa. IMDD usa o tab como está no tab.json. */
 public final class TabTheme {
     private record Theme(String color, String logo, String coupon, String site) {}
@@ -14,9 +16,39 @@ public final class TabTheme {
 
     private static final Theme GUARDIANS = new Theme("&#2EE6C5", "\ue905", "GUARDIANS", "guardians.gg");
 
+    /** Tabs que dá para escolher com /tab escolha (só na CS 4). */
+    public static final List<String> IDS = List.of("creative", "eclipse", "celestial", "cosmo", "guardians");
+
     private TabTheme() {}
 
+    public static String label(String id) {
+        return switch (id) {
+            case "creative" -> "Creative Squad";
+            case "eclipse" -> "Eclipse";
+            case "celestial" -> "Eclipse Celestial";
+            case "cosmo" -> "Cosmo";
+            case "guardians" -> "Guardians";
+            default -> id;
+        };
+    }
+
+    private static Theme byId(String id) {
+        return switch (id == null ? "" : id) {
+            case "creative" -> CREATIVE;
+            case "eclipse" -> ECLIPSE;
+            case "celestial" -> CELESTIAL;
+            case "cosmo" -> COSMO;
+            case "guardians" -> GUARDIANS;
+            default -> null;
+        };
+    }
+
     private static Theme current() {
+        // CS 4: vale o tab que o ADM escolheu com /tab escolha (se escolheu)
+        if (DynamicState.is(DynamicState.CS4)) {
+            Theme chosen = byId(TabConfig.THEME);
+            if (chosen != null) return chosen;
+        }
         // em dinâmicas juntadas vale a primeira desta ordem
         if (DynamicState.is(DynamicState.CS1) || DynamicState.is(DynamicState.CS3)
                 || DynamicState.is(DynamicState.CS4) || DynamicState.is(DynamicState.CS5)) return CREATIVE;

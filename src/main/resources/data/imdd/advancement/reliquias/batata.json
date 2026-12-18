@@ -5,17 +5,17 @@
       "id": "minecraft:poisonous_potato"
     },
     "title": {
-      "text": "Batata do Bobo",
-      "color": "#ffff00"
+      "text": "Nem toda batata nasceu para ser frita.",
+      "color": "light_purple"
     },
     "description": {
-      "text": "Nem toda batata nasceu para ser frita.",
-      "color": "gray"
+      "text": "Conquista secreta: relíquia lendária encontrada.",
+      "color": "dark_purple"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
     "obteve": {

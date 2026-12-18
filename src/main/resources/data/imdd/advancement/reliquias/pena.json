@@ -5,17 +5,17 @@
       "id": "minecraft:feather"
     },
     "title": {
-      "text": "Pena Lendária",
-      "color": "#ffff00"
+      "text": "O céu não é o limite.",
+      "color": "light_purple"
     },
     "description": {
-      "text": "O céu não é o limite.",
-      "color": "gray"
+      "text": "Conquista secreta: relíquia lendária encontrada.",
+      "color": "dark_purple"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
     "obteve": {

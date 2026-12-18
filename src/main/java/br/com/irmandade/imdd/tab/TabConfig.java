@@ -23,6 +23,8 @@ import java.util.List;
 public final class TabConfig {
     public static final List<String> HEADER = new ArrayList<>();
     public static final List<String> FOOTER = new ArrayList<>();
+    /** Tab escolhido com /tab escolha na CS 4 (id de TabTheme.IDS); "" = o padrão da dinâmica. */
+    public static String THEME = "";
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     static { defaults(); }
@@ -32,6 +34,7 @@ public final class TabConfig {
     public static void defaults() {
         HEADER.clear();
         FOOTER.clear();
+        THEME = "";
         HEADER.add("&f");
         HEADER.add("&f");
         HEADER.add("&f");
@@ -59,6 +62,7 @@ public final class TabConfig {
             FOOTER.clear();
             for (var e : o.getAsJsonArray("header")) HEADER.add(migrate(e.getAsString()));
             for (var e : o.getAsJsonArray("footer")) FOOTER.add(migrate(e.getAsString()));
+            THEME = o.has("theme") ? o.get("theme").getAsString() : "";
         } catch (Exception e) {
             Imdd.LOGGER.error("Falha ao ler tab.json (usando padrão)", e);
             defaults();
@@ -78,6 +82,7 @@ public final class TabConfig {
             FOOTER.forEach(f::add);
             o.add("header", h);
             o.add("footer", f);
+            o.addProperty("theme", THEME);
             Files.writeString(file(), GSON.toJson(o));
         } catch (Exception e) {
             Imdd.LOGGER.error("Falha ao salvar tab.json", e);

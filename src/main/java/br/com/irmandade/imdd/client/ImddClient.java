@@ -52,6 +52,10 @@ public class ImddClient implements ClientModInitializer {
             if (!payload.show()) { if (mc.gui.screen() instanceof DynamicScreen) mc.gui.setScreen(null); return; }
             if (!(mc.gui.screen() instanceof DynamicScreen)) mc.gui.setScreen(new DynamicScreen(payload.current()));
         });
+        ClientPlayNetworking.registerGlobalReceiver(br.com.irmandade.imdd.net.TabOpenPayload.TYPE, (payload, context) -> {
+            Minecraft mc = context.client();
+            if (!(mc.gui.screen() instanceof TabScreen)) mc.gui.setScreen(new TabScreen(payload.current()));
+        });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { endMs = 0; hardcore = false; });
         TranslucentBlocks.register();
         VanishClient.init();

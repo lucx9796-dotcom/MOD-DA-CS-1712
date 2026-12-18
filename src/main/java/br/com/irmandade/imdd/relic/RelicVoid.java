@@ -16,6 +16,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -24,8 +25,8 @@ import java.util.WeakHashMap;
 /**
  * Relíquias lendárias (CS4) e itens celestiais que caem no void:
  *  - quem JOGOU o item (Q) recebe de volta;
- *  - se o dono MORREU e o item caiu dele no void, vai para quem o matou (inclui quem o empurrou para o void:
- *    vale o último atacante); morte sem jogador (mob, queda, void sozinho) devolve ao próprio dono;
+ *  - se o dono MORREU e o item caiu dele no void, vai para quem o atingiu nos ÚLTIMOS 30 SEGUNDOS (mesmo que a
+ *    mensagem de morte não cite o jogador); se ninguém o atingiu nesse tempo, volta para o próprio dono;
  *  - o item vai para o inventário; sem espaço, vai para o Ender Chest (com aviso); Ender Chest cheio, cai no chão.
  */
 public final class RelicVoid {
@@ -35,6 +36,12 @@ public final class RelicVoid {
     /** Drops de morte já identificados (a entidade some da memória sozinha quando é descartada). */
     private static final Map<ItemEntity, Mark> MARKS = new WeakHashMap<>();
     private static final List<Pending> PENDING = new ArrayList<>();
+
+    /** Janela em que o último golpe de um jogador ainda conta para a morte: 30 segundos (600 ticks). */
+    private static final int HIT_WINDOW_TICKS = 30 * 20;
+    private record Hit(UUID attacker, int tick) {}
+    /** Último jogador que atingiu cada jogador (vítima -> atacante + momento do golpe). */
+    private static final Map<UUID, Hit> LAST_HIT = new HashMap<>();
 
     private RelicVoid() {}
 
@@ -50,16 +57,33 @@ public final class RelicVoid {
     }
 
     public static void init() {
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, base, taken, blocked) -> onDamage(entity, source));
         ServerLivingEntityEvents.AFTER_DEATH.register(RelicVoid::onDeath);
         ServerTickEvents.END_SERVER_TICK.register(RelicVoid::markDrops);
     }
 
+    /** Guarda quem atingiu o jogador por último (corpo a corpo, flecha, tridente etc.: vale o dono do projétil). */
+    private static void onDamage(net.minecraft.world.entity.LivingEntity entity, DamageSource source) {
+        if (!(entity instanceof ServerPlayer victim) || source == null) return;
+        if (source.getEntity() instanceof ServerPlayer attacker && attacker != victim && victim.level().getServer() != null) {
+            LAST_HIT.put(victim.getUUID(), new Hit(attacker.getUUID(), victim.level().getServer().getTickCount()));
+        }
+    }
+
+    /** Atacante dos últimos 30 segundos, ou null se ninguém atingiu a vítima nesse tempo. */
+    private static UUID recentAttacker(ServerPlayer victim) {
+        Hit h = LAST_HIT.remove(victim.getUUID());
+        if (h == null || victim.level().getServer() == null) return null;
+        return victim.level().getServer().getTickCount() - h.tick() <= HIT_WINDOW_TICKS ? h.attacker() : null;
+    }
+
     private static void onDeath(net.minecraft.world.entity.LivingEntity entity, DamageSource source) {
         if (!(entity instanceof ServerPlayer victim) || !(victim.level() instanceof ServerLevel level)) return;
-        ServerPlayer killer = null;
-        if (source != null && source.getEntity() instanceof ServerPlayer k && k != victim) killer = k;
-        else if (victim.getKillCredit() instanceof ServerPlayer k && k != victim) killer = k;   // empurrou para o void
-        PENDING.add(new Pending(level, victim.position(), victim.getUUID(), killer == null ? null : killer.getUUID()));
+        UUID killer = null;
+        if (source != null && source.getEntity() instanceof ServerPlayer k && k != victim) killer = k.getUUID();
+        if (killer == null) killer = recentAttacker(victim);                       // qualquer golpe nos últimos 30 s
+        else LAST_HIT.remove(victim.getUUID());
+        PENDING.add(new Pending(level, victim.position(), victim.getUUID(), killer));
     }
 
     /** No fim do tick da morte os drops já existem: marca as relíquias que caíram do morto. */

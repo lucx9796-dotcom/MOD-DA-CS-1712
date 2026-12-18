@@ -5,17 +5,17 @@
       "id": "minecraft:dragon_head"
     },
     "title": {
-      "text": "Dragão Lendário",
-      "color": "#ffff00"
+      "text": "Quem tem bafo forte não precisa de espada.",
+      "color": "light_purple"
     },
     "description": {
-      "text": "Quem tem bafo forte não precisa de espada.",
-      "color": "gray"
+      "text": "Conquista secreta: relíquia lendária encontrada.",
+      "color": "dark_purple"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
     "obteve": {

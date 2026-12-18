@@ -8,10 +8,12 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
 
 /**
+ * /tab escolha [creative|eclipse|celestial|cosmo|guardians]   (só na CS 4) abre a tela de escolha do tab
  * /tab list | reset | reload
  * /tab header|footer add <texto> | set <linha> <texto> | insert <linha> <texto> | remove <linha> | clear
  */
@@ -28,6 +30,7 @@ public final class TabCommand {
                     list(ctx.getSource(), "footer", TabConfig.FOOTER);
                     return 1;
                 }))
+                .then(escolha())
                 .then(Commands.literal("reset").executes(ctx -> {
                     TabConfig.defaults();
                     return done(ctx.getSource(), "Tab restaurado para o padrão.");
@@ -36,6 +39,32 @@ public final class TabCommand {
                     TabConfig.load();
                     return done(ctx.getSource(), "Tab recarregado do arquivo tab.json.");
                 })));
+    }
+
+    /** /tab escolha: tela de escolha (CS 4). Também aceita o id direto, para quem está sem o mod no cliente. */
+    private static LiteralArgumentBuilder<CommandSourceStack> escolha() {
+        LiteralArgumentBuilder<CommandSourceStack> c = Commands.literal("escolha").executes(ctx -> {
+            CommandSourceStack src = ctx.getSource();
+            if (!br.com.irmandade.imdd.dynamic.DynamicState.is(br.com.irmandade.imdd.dynamic.DynamicState.CS4)) {
+                src.sendFailure(Component.literal("O /tab escolha só funciona na dinâmica CS 4."));
+                return 0;
+            }
+            if (src.getEntity() instanceof ServerPlayer p) TabChoice.open(p);
+            return 1;
+        });
+        for (String id : TabTheme.IDS) {
+            c.then(Commands.literal(id).executes(ctx -> {
+                CommandSourceStack src = ctx.getSource();
+                if (!br.com.irmandade.imdd.dynamic.DynamicState.is(br.com.irmandade.imdd.dynamic.DynamicState.CS4)) {
+                    src.sendFailure(Component.literal("O /tab escolha só funciona na dinâmica CS 4."));
+                    return 0;
+                }
+                TabChoice.apply(src.getServer(), id, null);
+                src.sendSuccess(() -> Component.literal("Tab alterado para " + TabTheme.label(id) + "."), false);
+                return 1;
+            }));
+        }
+        return c;
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> section(String name, List<String> lines) {

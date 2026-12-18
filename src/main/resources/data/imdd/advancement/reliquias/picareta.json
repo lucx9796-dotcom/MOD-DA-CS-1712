@@ -5,17 +5,17 @@
       "id": "minecraft:iron_pickaxe"
     },
     "title": {
-      "text": "Picareta Lendária",
-      "color": "#ffff00"
+      "text": "Quebrando barreiras.",
+      "color": "light_purple"
     },
     "description": {
-      "text": "Quebrando barreiras.",
-      "color": "gray"
+      "text": "Conquista secreta: relíquia lendária encontrada.",
+      "color": "dark_purple"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
     "obteve": {

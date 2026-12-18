@@ -25,6 +25,9 @@ public class Imdd implements ModInitializer {
         ModBlocks.register();
         PayloadTypeRegistry.clientboundPlay().register(br.com.irmandade.imdd.net.DynamicOpenPayload.TYPE, br.com.irmandade.imdd.net.DynamicOpenPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(br.com.irmandade.imdd.net.DynamicChoosePayload.TYPE, br.com.irmandade.imdd.net.DynamicChoosePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(br.com.irmandade.imdd.net.TabOpenPayload.TYPE, br.com.irmandade.imdd.net.TabOpenPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(br.com.irmandade.imdd.net.TabChoosePayload.TYPE, br.com.irmandade.imdd.net.TabChoosePayload.CODEC);
+        br.com.irmandade.imdd.tab.TabChoice.init();
         br.com.irmandade.imdd.dynamic.DynamicState.init();   // antes dos demais: decide quem pode entrar
         br.com.irmandade.imdd.relic.ModRecipes.register();
         SpyEffect.register();

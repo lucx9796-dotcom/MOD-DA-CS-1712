@@ -5,17 +5,17 @@
       "id": "minecraft:diamond_boots"
     },
     "title": {
-      "text": "Bota Lendária",
-      "color": "#ffff00"
+      "text": "Quem chega primeiro bebe água limpa.",
+      "color": "light_purple"
     },
     "description": {
-      "text": "Quem chega primeiro bebe água limpa.",
-      "color": "gray"
+      "text": "Conquista secreta: relíquia lendária encontrada.",
+      "color": "dark_purple"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
     "obteve": {

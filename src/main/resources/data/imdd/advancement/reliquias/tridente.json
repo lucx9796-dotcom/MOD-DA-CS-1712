@@ -5,17 +5,17 @@
       "id": "minecraft:trident"
     },
     "title": {
-      "text": "Tridente Lendário",
-      "color": "#ffff00"
+      "text": "A fadiga é a melhor almofada.",
+      "color": "light_purple"
     },
     "description": {
-      "text": "A fadiga é a melhor almofada.",
-      "color": "gray"
+      "text": "Conquista secreta: relíquia lendária encontrada.",
+      "color": "dark_purple"
     },
-    "frame": "goal",
+    "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": false
+    "hidden": true
   },
   "criteria": {
     "obteve": {
